@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM de Pólizas - Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h1 class="mb-4 text-primary">Gestión de Clientes - CRM Seguros</h1>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">Registrar Nuevo Cliente</div>
+        <div class="card-body">
+            <form action="/agregar_cliente" method="POST" class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" name="nombre" class="form-control" placeholder="Nombre completo" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="documento" class="form-control" placeholder="Cédula o NIT" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" name="telefono" class="form-control" placeholder="Teléfono">
+                </div>
+                <div class="col-md-2">
+                    <input type="email" name="correo" class="form-control" placeholder="Correo">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">Listado de Clientes</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cliente in clientes %}
+                    <tr>
+                        <td>{{ cliente['id'] }}</td>
+                        <td>{{ cliente['nombre'] }}</td>
+                        <td>{{ cliente['documento'] }}</td>
+                        <td>{{ cliente['telefono'] }}</td>
+                        <td>{{ cliente['correo'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Aún no hay clientes registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
