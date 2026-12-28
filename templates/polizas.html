@@ -12,7 +12,7 @@
             color: #333;
         }
         .container {
-            max-width: 1100px;
+            max-width: 1180px;
             margin: auto;
             background: white;
             padding: 25px;
@@ -30,9 +30,7 @@
             font-weight: bold;
             color: #0d6efd;
         }
-        nav a.activo {
-            color: #198754;
-        }
+        nav a.activo { color: #198754; }
         .alertas {
             display: flex;
             gap: 15px;
@@ -63,19 +61,40 @@
             border-radius: 5px;
             font-size: 14px;
         }
-        button {
+        button, .btn {
             background-color: #0d6efd;
             color: white;
             border: none;
             cursor: pointer;
             font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 5px;
         }
-        button:hover { background-color: #0b5ed7; }
-        .btn-eliminar {
-            background-color: #dc3545;
-            padding: 5px 10px;
+        button:hover, .btn:hover { opacity: 0.9; }
+        .header-tabla {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .btn-exportar {
+            background-color: #198754;
+            padding: 9px 14px;
+            font-size: 14px;
+        }
+        .acciones {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .btn-sm {
+            padding: 5px 9px;
             font-size: 12px;
         }
+        .btn-editar { background-color: #0d6efd; }
+        .btn-renovar { background-color: #198754; }
+        .btn-eliminar { background-color: #dc3545; }
         table {
             width: 100%;
             border-collapse: collapse;
@@ -86,9 +105,7 @@
             text-align: left;
             font-size: 14px;
         }
-        th {
-            background-color: #e9ecef;
-        }
+        th { background-color: #e9ecef; }
         .badge {
             padding: 4px 8px;
             border-radius: 12px;
@@ -146,7 +163,11 @@
             <button type="submit">Guardar Póliza</button>
         </form>
 
-        <h3>Listado de Pólizas</h3>
+        <div class="header-tabla">
+            <h3>Listado de Pólizas</h3>
+            <a href="/polizas/exportar" class="btn btn-exportar">📥 Exportar a Excel (CSV)</a>
+        </div>
+
         <table>
             <thead>
                 <tr>
@@ -157,7 +178,7 @@
                     <th>Valor</th>
                     <th>Vencimiento</th>
                     <th>Estado / Alerta</th>
-                    <th>Acción</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -182,9 +203,15 @@
                         </span>
                     </td>
                     <td>
-                        <form method="POST" action="/polizas/eliminar/{{ p.id }}">
-                            <button type="submit" class="btn-eliminar">Eliminar</button>
-                        </form>
+                        <div class="acciones">
+                            <a href="/polizas/editar/{{ p.id }}" class="btn btn-sm btn-editar">Editar</a>
+                            <form method="POST" action="/polizas/renovar/{{ p.id }}" onsubmit="return confirm('¿Renovar esta póliza por 1 año más?');">
+                                <button type="submit" class="btn-sm btn-renovar">Renovar +1 año</button>
+                            </form>
+                            <form method="POST" action="/polizas/eliminar/{{ p.id }}" onsubmit="return confirm('¿Seguro que deseas eliminar esta póliza?');">
+                                <button type="submit" class="btn-sm btn-eliminar">Eliminar</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 {% else %}
